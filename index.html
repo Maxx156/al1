@@ -1,0 +1,793 @@
+Вот готовый одностраничный сайт о путешествиях с современным дизайном, адаптивной вёрсткой и интерактивным меню.
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>TravelSpark | Путешествия мечты</title>
+    <!-- Подключение Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Poppins', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* контейнер для удобного центрирования */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== HEADER / НАВИГАЦИЯ ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0f3b5c, #2b7a62);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            color: #2b7a62;
+            margin-right: 6px;
+            background: none;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+            color: #2b7a62;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e2a3e;
+            transition: 0.25s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #2b7a62;
+            transform: translateY(-2px);
+        }
+
+        /* бургер-меню (скрыто на десктопе) */
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #1e2a3e;
+        }
+
+        /* ========== HERO СЕКЦИЯ ========== */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            color: white;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2b7a62;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1f5f4c;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #2b7a62;
+            border-color: white;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== СЕКЦИЯ ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ ========== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 48px;
+            font-weight: 700;
+            position: relative;
+            color: #0f3b5c;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background: #2b7a62;
+            display: block;
+            margin: 14px auto 0;
+            border-radius: 4px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            transition: all 0.35s ease;
+            cursor: default;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-img {
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .destination-card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .card-content p {
+            color: #4a5b6e;
+            margin-bottom: 16px;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #2b7a62;
+            font-size: 1.2rem;
+        }
+
+        /* СЕКЦИЯ ПРЕИМУЩЕСТВ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            padding: 24px;
+            background: #f9fafb;
+            border-radius: 36px;
+            transition: 0.2s;
+        }
+
+        .feature-item i {
+            font-size: 3rem;
+            color: #2b7a62;
+            margin-bottom: 20px;
+        }
+
+        .feature-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-item p {
+            color: #4a5b6e;
+        }
+
+        /* СЕКЦИЯ ОТЗЫВЫ (TWO REVIEWS) */
+        .reviews-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .review-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 30px;
+            flex: 1 1 320px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f6;
+            transition: all 0.2s;
+        }
+        .review-card i {
+            font-size: 2rem;
+            color: #2b7a62;
+            opacity: 0.5;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .review-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #1e2a3e;
+        }
+        .review-author {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .review-author img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .stars {
+            color: #f4b942;
+            letter-spacing: 2px;
+            margin-top: 6px;
+        }
+
+        /* ФОРМА ПОДПИСКИ */
+        .newsletter {
+            background: linear-gradient(120deg, #eef7f3, #ffffff);
+            border-radius: 48px;
+            padding: 56px 40px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.03);
+            margin-top: 20px;
+        }
+        .newsletter h3 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .newsletter p {
+            max-width: 550px;
+            margin: 0 auto 28px;
+            color: #2c3e50;
+        }
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .form-group input {
+            flex: 2;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 1px solid #cfdfd9;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        .form-group input:focus {
+            border-color: #2b7a62;
+            box-shadow: 0 0 0 3px rgba(43,122,98,0.2);
+        }
+        .form-group button {
+            flex: 0.8;
+            background: #2b7a62;
+            border: none;
+            color: white;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .form-group button:hover {
+            background: #1f5f4c;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f2b2b;
+            color: #cddfda;
+            padding: 48px 0 24px;
+            margin-top: 40px;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 32px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+        .footer-col p, .footer-col a {
+            color: #b9d0ca;
+            text-decoration: none;
+            line-height: 1.7;
+        }
+        .social-links a {
+            display: inline-block;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #2c4b46;
+            font-size: 0.85rem;
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+            .nav-links {
+                position: fixed;
+                top: 72px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 72px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 48px;
+                gap: 32px;
+                transition: 0.3s ease;
+                box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+                z-index: 999;
+                border-radius: 0 20px 20px 0;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .burger {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .newsletter {
+                padding: 36px 24px;
+            }
+            .newsletter h3 {
+                font-size: 1.6rem;
+            }
+            .form-group {
+                flex-direction: column;
+            }
+            .form-group input, .form-group button {
+                width: 100%;
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .btn {
+                padding: 10px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <i class="fas fa-globe-americas"></i> TravelSpark
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#destinations">Направления</a></li>
+            <li><a href="#features">Преимущества</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+        <div class="burger" id="burgerBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero секция -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Откройте мир заново</h1>
+            <p>Уникальные маршруты, эмоции на всю жизнь и лучшие цены на путешествия</p>
+            <a href="#destinations" class="btn">Выбрать тур →</a>
+        </div>
+    </section>
+
+    <!-- Популярные направления -->
+    <section id="destinations" class="section">
+        <div class="container">
+            <h2 class="section-title">Популярные направления</h2>
+            <div class="cards-grid">
+                <!-- Париж -->
+                <div class="destination-card">
+                    <div class="card-img">
+                        <img src="https://lh4.googleusercontent.com/proxy/e655owYM5HQawDPcdYQCwEqjTHDMByHVRgkXZEsucwqgzYarNY1vl551ZGO3ZVh1_C0TGnVHRtViIE4UGODorDL7881fuuMcn46YJghwS5h4D9BCf3kkPkh6sPZMsyf_uzDS6aYypbI7jqqMu_xd5lMjrXTw51pdc5tL37DZPs3RWiYwS1dp9ZmkWSOeyrAn_g2YrgROiTAobzBCw4K69Vqf_S7XF9yitnjVwwWODaz4Mn-7pIh_SfaulIFghav7Eq1uL7OxVVgBQx7A5RIl1YbQOqC7WB9iONeqepM" alt="Париж, Франция">
+                    </div>
+                    <div class="card-content">
+                        <h3>🇫🇷 Романтичный Париж</h3>
+                        <p>Эйфелева башня, уютные кафе и искусство. Идеально для влюблённых и искателей вдохновения.</p>
+                        <span class="price">от 599 €</span>
+                    </div>
+                </div>
+                <!-- Бали -->
+                <div class="destination-card">
+                    <div class="card-img">
+                        <img src="https://static.baliforum.ru/uploads/26576/5790A196-B0E4-4D1B-A39D-F7477866ACD8.jpeg" alt="Бали, Индонезия">
+                    </div>
+                    <div class="card-content">
+                        <h3>🌴 Райский Бали</h3>
+                        <p>Храмы, рисовые террасы, океан и йога. Духовное путешествие в сердце тропиков.</p>
+                        <span class="price">от 890 €</span>
+                    </div>
+                </div>
+                <!-- Нью-Йорк -->
+                <div class="destination-card">
+                    <div class="card-img">
+                        <img src="https://plus-one.ru/files/news/2023/05/17099-rss.jpg" alt="Нью-Йорк, США">
+                    </div>
+                    <div class="card-content">
+                        <h3>🗽 Энергия Нью-Йорка</h3>
+                        <p>Таймс-сквер, Бродвей и небоскребы. Город, который никогда не спит.</p>
+                        <span class="price">от 1120 €</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества / Почему мы -->
+    <section id="features" class="section" style="background: #fafcfb;">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Авторские маршруты</h4>
+                    <p>Уникальные экскурсии, которые не найти в стандартных путеводителях.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>24/7 Поддержка</h4>
+                    <p>Наша команда на связи в любой точке мира, помогаем 24/7.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-tags"></i>
+                    <h4>Лучшие цены</h4>
+                    <p>Гарантия низкой стоимости и гибкая система скидок.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-camera-retro"></i>
+                    <h4>Инстаграм-локации</h4>
+                    <p>Самые фотогеничные места для вашего идеального контента.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы реальных путешественников -->
+    <section id="reviews" class="section">
+        <div class="container">
+            <h2 class="section-title">Что говорят туристы</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <i class="fas fa-quote-left"></i>
+                    <div class="review-text">
+                        "Невероятная поездка на Бали! Организация на высшем уровне, гид влюбил в культуру острова. Обязательно вернёмся с TravelSpark!"
+                    </div>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="avatar">
+                        <div>
+                            <strong>Анастасия К.</strong>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <i class="fas fa-quote-left"></i>
+                    <div class="review-text">
+                        "Путешествие в Париж превзошло ожидания. Отдельное спасибо за уютный отель и классные экскурсии. Рекомендую всем!"
+                    </div>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="avatar">
+                        <div>
+                            <strong>Дмитрий В.</strong>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <i class="fas fa-quote-left"></i>
+                    <div class="review-text">
+                        "Отличный сервис, быстрая поддержка. Нью-Йорк покорил нас, а TravelSpark сделал поездку идеальной!"
+                    </div>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="avatar">
+                        <div>
+                            <strong>Екатерина М.</strong>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма подписки и контакты -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="newsletter">
+                <h3>Не пропустите горящие туры ✈️</h3>
+                <p>Подпишитесь на рассылку и получите скидку 10% на первое приключение + секретные предложения</p>
+                <form id="subscribeForm" action="#" method="post">
+                    <div class="form-group">
+                        <input type="email" id="subEmail" placeholder="Ваш e-mail адрес" required>
+                        <button type="submit" id="subBtn">Подписаться</button>
+                    </div>
+                    <small style="display: block; margin-top: 12px;">Мы не спамим, только лучшие предложения</small>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>TravelSpark</h4>
+                <p>Путешествуй осознанно. Мы создаём эмоции, которые остаются с вами навсегда.</p>
+                <div class="social-links" style="margin-top: 16px;">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-envelope"></i> hello@travelspark.com</p>
+                <p><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Путешественников, 12</p>
+            </div>
+            <div class="footer-col">
+                <h4>Информация</h4>
+                <p><a href="#">О компании</a></p>
+                <p><a href="#">Блог о путешествиях</a></p>
+                <p><a href="#">Политика конфиденциальности</a></p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 TravelSpark — вдохновляем на открытия. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<!-- Небольшой скрипт для бургер-меню и уведомлений формы -->
+<script>
+    // Мобильное бургер-меню
+    const burger = document.getElementById('burgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    if (burger) {
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // меняем иконку (опционально)
+            const icon = burger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+
+    // Закрываем меню при клике на ссылку (для мобильных)
+    const navItems = document.querySelectorAll('.nav-links a');
+    navItems.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                const icon = burger.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
+
+    // Плавное скрытие/показа header при скролле (необязательная эстетика)
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll > lastScroll && currentScroll > 100) {
+            header.style.transform = 'translateY(-100%)';
+        } else {
+            header.style.transform = 'translateY(0)';
+        }
+        lastScroll = currentScroll;
+    });
+
+    // Обработка формы подписки (демонстрационное уведомление, без реальной отправки)
+    const subForm = document.getElementById('subscribeForm');
+    if (subForm) {
+        subForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('subEmail');
+            const email = emailInput.value.trim();
+            if (email && email.includes('@') && email.includes('.')) {
+                alert(`Спасибо, ${email}! Вы подписаны на наши туристические новости. 🎉`);
+                emailInput.value = '';
+            } else {
+                alert('Пожалуйста, введите корректный email адрес.');
+            }
+        });
+    }
+
+    // небольшая анимация появления карточек при скролле (простая для современных браузеров)
+    const fadeElements = document.querySelectorAll('.destination-card, .feature-item, .review-card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    
+    fadeElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.5s ease';
+        observer.observe(el);
+    });
+    
+    // Устанавливаем для карточек изначально, если уже видимы
+    window.addEventListener('load', () => {
+        fadeElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+                observer.unobserve(el);
+            }
+        });
+    });
+</script>
+</body>
+</html>
+```
